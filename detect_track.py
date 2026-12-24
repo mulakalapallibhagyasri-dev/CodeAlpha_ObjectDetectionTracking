@@ -124,7 +124,8 @@ def main():
     if writer:
         writer.release()
         print(f"Saved: {args.save}")
-    cv2.destroyAllWindows()
+    if not args.no_show:
+        cv2.destroyAllWindows()
     print(f"Done. Unique objects tracked: {len(seen_ids)}")
 
 
